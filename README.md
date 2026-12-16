@@ -102,8 +102,9 @@ Simplified Chinese was contributed by [RSS1102](https://github.com/RSS1102).
 
 Needed to intercept keyboard events before they reach applications.
 
-- Prompted automatically on first launch
-- Grant in: **System Settings → Privacy & Security → Accessibility**
+- Below macOS 27.3 the system prompt appears on first launch
+- On macOS 27.3 and later there is no system prompt. **Grant Access** in Settings explains the flow: add QuitProtect under **+ → Recently Requested** and choose **Override System Protections**. A grant of **Choose Apps** does not work and shows as **Limited**
+- Grant in: **System Settings → Privacy & Security → Accessibility** (macOS 26 and earlier) or **System Settings → Privacy & Security → System & App Protection Override** (macOS 27.3 and later)
 - Without this, QuitProtect cannot intercept `command` `Q`
 
 ## Self-exclusion
