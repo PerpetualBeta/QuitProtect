@@ -5,8 +5,6 @@ struct QuitProtectSettingsContent: View {
     let delegate: AppDelegate
     @State private var showQuitGuidance = QuitToastSettings.isEnabled
 
-    /// Kept current by JorvikKit — see `JorvikPermissionWatcher` for why a permission row
-    /// needs a watcher rather than a read, and why reading it more often makes it worse.
     @StateObject private var accessibility = JorvikPermissionWatcher.accessibility()
 
     var body: some View {
@@ -64,25 +62,11 @@ struct QuitProtectSettingsContent: View {
                 }
         }
 
-        Section(L10n.string("settings.permissions", defaultValue: "Permissions")) {
-            HStack {
-                Text(L10n.string("settings.accessibility", defaultValue: "Accessibility"))
-                Spacer()
-                if accessibility.isGranted {
-                    Label(
-                        L10n.string("settings.permission_granted", defaultValue: "Granted"),
-                        systemImage: "checkmark.circle.fill"
-                    )
-                        .foregroundStyle(.green)
-                        .font(.caption)
-                } else {
-                    Button(L10n.string("settings.grant_access", defaultValue: "Grant Access")) {
-                        JorvikPermissionWatcher.promptForAccessibility()
-                    }
-                    .font(.caption)
-                }
-            }
-        }
+        AccessibilityPermissionSettings(
+            appName: "QuitProtect",
+            purpose: "intercepts keystrokes to catch the accidental quit before it happens, so it needs the full grant.",
+            rowLabel: L10n.string("settings.accessibility", defaultValue: "Accessibility")
+        )
 
         MenuBarVisibilitySettings()
 
